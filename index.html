@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yash Dhingra — Lead Software Engineer</title>
+<meta name="description" content="Yash Dhingra | Lead Software Engineer. C++/Python, media backends, multi-agent AI. 5+ years at Samsung. Portfolio styled as a code editor.">
+<meta name="keywords" content="Yash Dhingra, Lead Software Engineer, C++, Python, AI Engineer, Samsung, portfolio">
+<meta property="og:title" content="Yash Dhingra — Lead Software Engineer">
+<meta property="og:description" content="Portfolio styled as VS Code / Cursor / Claude Code. C++, Python, media backends, multi-agent AI.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23007acc'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='monospace'>YD</text></svg>">
+<style>
+:root{
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Ubuntu", "Helvetica Neue", sans-serif;
+  --font-code: "Cascadia Code", "Fira Code", "JetBrains Mono", "SF Mono", Menlo, Consolas, "Courier New", monospace;
+}
+
+/* ============ THEMES ============ */
+body[data-theme="vs-dark"]{
+  --bg-editor:#1e1e1e; --bg-sidebar:#252526; --bg-activity:#333333; --bg-titlebar:#3c3c3c;
+  --bg-statusbar:#007acc; --fg-statusbar:#ffffff; --bg-tabs:#252526; --bg-tab-active:#1e1e1e;
+  --bg-tab-inactive:#2d2d2d; --bg-panel:#1e1e1e; --bg-input:#3c3c3c; --bg-hover:#2a2d2e;
+  --bg-selected:#37373d; --fg:#cccccc; --fg-bright:#ffffff; --fg-dim:#858585; --accent:#007acc;
+  --border:#3c3c3c; --line-num:#858585; --line-num-active:#c6c6c6; --shadow:rgba(0,0,0,.5);
+  --tok-k:#569cd6; --tok-s:#ce9178; --tok-c:#6a9955; --tok-f:#dcdcaa; --tok-t:#4ec9b0;
+  --tok-n:#b5cea8; --tok-p:#9cdcfe; --tok-o:#d4d4d4; --tok-kw2:#c586c0;
+  --md-h:#569cd6; --md-link:#3794ff; --md-bold:#ffffff;
+  --term-green:#23d18b; --term-yellow:#f5f543; --term-cyan:#29b8db;
+}
+body[data-theme="vs-light"]{
+  --bg-editor:#ffffff; --bg-sidebar:#f3f3f3; --bg-activity:#2c2c2c; --bg-titlebar:#dddddd;
+  --bg-statusbar:#007acc; --fg-statusbar:#ffffff; --bg-tabs:#f3f3f3; --bg-tab-active:#ffffff;
+  --bg-tab-inactive:#ececec; --bg-panel:#ffffff; --bg-input:#ffffff; --bg-hover:#e8e8e8;
+  --bg-selected:#e4e6f1; --fg:#333333; --fg-bright:#000000; --fg-dim:#6c6c6c; --accent:#007acc;
+  --border:#d4d4d4; --line-num:#237893; --line-num-active:#0b216f; --shadow:rgba(0,0,0,.16);
+  --tok-k:#0000ff; --tok-s:#a31515; --tok-c:#008000; --tok-f:#795e26; --tok-t:#267f99;
+  --tok-n:#098658; --tok-p:#001080; --tok-o:#333333; --tok-kw2:#af00db;
+  --md-h:#0000ff; --md-link:#006ab1; --md-bold:#000000;
+  --term-green:#00bc00; --term-yellow:#949800; --term-cyan:#0598bc;
+}
+body[data-theme="cursor"]{
+  --bg-editor:#0f0f10; --bg-sidebar:#141416; --bg-activity:#141416; --bg-titlebar:#1a1a1c;
+  --bg-statusbar:#141416; --fg-statusbar:#8b8b94; --bg-tabs:#141416; --bg-tab-active:#0f0f10;
+  --bg-tab-inactive:#18181a; --bg-panel:#0f0f10; --bg-input:#1e1e21; --bg-hover:#1e1e21;
+  --bg-selected:#26262a; --fg:#d6d6dd; --fg-bright:#ffffff; --fg-dim:#7a7a85; --accent:#8c7bf3;
+  --border:#232328; --line-num:#4e4e58; --line-num-active:#a0a0ab; --shadow:rgba(0,0,0,.6);
+  --tok-k:#82a7ff; --tok-s:#e394dc; --tok-c:#6d6d78; --tok-f:#ebc88d; --tok-t:#87c3ff;
+  --tok-n:#ebc88d; --tok-p:#aae9f5; --tok-o:#d6d6dd; --tok-kw2:#af9cff;
+  --md-h:#af9cff; --md-link:#82a7ff; --md-bold:#ffffff;
+  --term-green:#4ade80; --term-yellow:#ebc88d; --term-cyan:#87c3ff;
+}
+body[data-theme="claude"]{
+  --bg-editor:#262624; --bg-sidebar:#1f1e1c; --bg-activity:#1f1e1c; --bg-titlebar:#1f1e1c;
+  --bg-statusbar:#1f1e1c; --fg-statusbar:#b8b2a7; --bg-tabs:#1f1e1c; --bg-tab-active:#262624;
+  --bg-tab-inactive:#232220; --bg-panel:#262624; --bg-input:#33322f; --bg-hover:#33322f;
+  --bg-selected:#3d3b37; --fg:#e8e6dc; --fg-bright:#faf9f5; --fg-dim:#94907f; --accent:#d97757;
+  --border:#3d3b37; --line-num:#6e6a5e; --line-num-active:#b8b2a7; --shadow:rgba(0,0,0,.5);
+  --tok-k:#d97757; --tok-s:#b0a154; --tok-c:#8a8570; --tok-f:#e0b083; --tok-t:#c9a26f;
+  --tok-n:#b0a154; --tok-p:#dcd4b8; --tok-o:#e8e6dc; --tok-kw2:#e08f6e;
+  --md-h:#d97757; --md-link:#e0b083; --md-bold:#faf9f5;
+  --term-green:#9bb069; --term-yellow:#e0b083; --term-cyan:#8fb8b0;
+}
+
+/* ============ BASE ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--font-ui);font-size:13px;color:var(--fg);background:var(--bg-editor);display:flex;flex-direction:column;transition:background .2s,color .2s}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(128,128,128,.35);border-radius:0}
+::-webkit-scrollbar-thumb:hover{background:rgba(128,128,128,.55)}
+::-webkit-scrollbar-track{background:transparent}
+a{color:var(--md-link);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+
+/* ============ TITLE BAR ============ */
+.titlebar{height:35px;background:var(--bg-titlebar);display:flex;align-items:center;padding:0 10px;gap:8px;flex-shrink:0;border-bottom:1px solid var(--border);user-select:none}
+.traffic{display:flex;gap:8px;margin-right:6px}
+.tl{width:12px;height:12px;border-radius:50%}
+.tl.r{background:#ff5f57}.tl.y{background:#febc2e}.tl.g{background:#28c840}
+.menu{display:flex;gap:2px}
+.menu span{padding:3px 8px;border-radius:4px;cursor:default;color:var(--fg);opacity:.85;font-size:12.5px}
+.menu span:hover{background:var(--bg-hover)}
+.win-title{flex:1;text-align:center;font-size:12.5px;color:var(--fg);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-right{display:flex;align-items:center;gap:8px}
+.theme-btn{display:flex;align-items:center;gap:6px;background:var(--bg-input);border:1px solid var(--border);color:var(--fg);border-radius:5px;padding:4px 10px;font-size:12px;cursor:pointer}
+.theme-btn:hover{border-color:var(--accent)}
+
+/* ============ WORKBENCH ============ */
+.workbench{flex:1;display:flex;min-height:0}
+
+/* activity bar */
+.activitybar{width:48px;background:var(--bg-activity);display:flex;flex-direction:column;align-items:center;padding:6px 0;flex-shrink:0;z-index:30}
+.ab-icon{width:48px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;color:var(--fg-dim)}
+body[data-theme="vs-light"] .ab-icon{color:#a8a8a8}
+.ab-icon svg{width:24px;height:24px}
+.ab-icon:hover{color:var(--fg-bright)}
+body[data-theme="vs-light"] .ab-icon:hover,body[data-theme="vs-light"] .ab-icon.active{color:#ffffff}
+.ab-icon.active{color:var(--fg-bright)}
+.ab-icon.active::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:var(--accent)}
+.ab-spacer{flex:1}
+.ab-badge{position:absolute;bottom:6px;right:8px;background:var(--accent);color:#fff;font-size:9px;border-radius:8px;padding:0 4px;line-height:13px}
+
+/* sidebar */
+.sidebar{width:250px;background:var(--bg-sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;min-height:0;transition:margin-left .18s ease}
+.sidebar.hidden{margin-left:-251px}
+.sb-title{font-size:11px;letter-spacing:.08em;padding:10px 16px 8px;color:var(--fg-dim);text-transform:uppercase}
+.sb-section{font-size:11px;font-weight:700;padding:4px 6px;display:flex;align-items:center;gap:4px;cursor:pointer;color:var(--fg)}
+.sb-section .chev{display:inline-block;transition:transform .12s}
+.sb-section.collapsed .chev{transform:rotate(-90deg)}
+.filetree{list-style:none;overflow-y:auto}
+.filetree li{display:flex;align-items:center;gap:6px;padding:3px 8px 3px 22px;cursor:pointer;white-space:nowrap;font-size:13px;line-height:1.5}
+.filetree li:hover{background:var(--bg-hover)}
+.filetree li.active{background:var(--bg-selected);color:var(--fg-bright)}
+.fico{width:16px;text-align:center;font-size:10px;font-weight:700;font-family:var(--font-code);flex-shrink:0}
+.fico.md{color:#519aba}.fico.cpp{color:#519aba}.fico.json{color:#cbcb41}.fico.py{color:#3572a5}
+.fico.sh{color:#4eaa25}.fico.yml{color:#cb4b16}.fico.pdf{color:#e05252}
+.sb-footer{margin-top:auto;padding:10px 16px;border-top:1px solid var(--border);font-size:11px;color:var(--fg-dim);line-height:1.7}
+
+/* editor area */
+.editor-col{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.tabsbar{display:flex;background:var(--bg-tabs);flex-shrink:0;overflow-x:auto;scrollbar-width:thin}
+.tab{display:flex;align-items:center;gap:7px;padding:0 12px;height:35px;background:var(--bg-tab-inactive);border-right:1px solid var(--border);cursor:pointer;font-size:13px;color:var(--fg-dim);white-space:nowrap;position:relative;user-select:none}
+.tab.active{background:var(--bg-tab-active);color:var(--fg-bright)}
+.tab.active::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--accent)}
+.tab .close{width:16px;height:16px;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:13px;visibility:hidden}
+.tab:hover .close,.tab.active .close{visibility:visible}
+.tab .close:hover{background:var(--bg-hover)}
+.breadcrumbs{height:24px;display:flex;align-items:center;gap:6px;padding:0 16px;font-size:12px;color:var(--fg-dim);background:var(--bg-tab-active);flex-shrink:0;border-bottom:1px solid transparent}
+.breadcrumbs .sep{opacity:.6;font-size:10px}
+
+/* editor content */
+.editor{flex:1;overflow:auto;background:var(--bg-editor);position:relative;min-height:0}
+.code-view{display:flex;font-family:var(--font-code);font-size:13.5px;line-height:1.65;padding:10px 0 60px}
+.gutter{flex-shrink:0;text-align:right;padding:0 18px 0 20px;color:var(--line-num);user-select:none;white-space:pre}
+.code{white-space:pre;padding-right:40px;color:var(--tok-o)}
+.tok-k{color:var(--tok-k)}.tok-s{color:var(--tok-s)}.tok-c{color:var(--tok-c);font-style:italic}
+.tok-f{color:var(--tok-f)}.tok-t{color:var(--tok-t)}.tok-n{color:var(--tok-n)}
+.tok-p{color:var(--tok-p)}.tok-k2{color:var(--tok-kw2)}
+.code a{color:var(--md-link);text-decoration:underline;text-decoration-style:dotted}
+
+/* markdown preview */
+.md-view{max-width:820px;margin:0 auto;padding:36px 48px 90px;font-size:14.5px;line-height:1.75;color:var(--fg)}
+.md-view h1{font-size:30px;font-weight:700;color:var(--fg-bright);border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:18px}
+.md-view h2{font-size:21px;font-weight:600;color:var(--fg-bright);border-bottom:1px solid var(--border);padding-bottom:7px;margin:30px 0 14px}
+.md-view h3{font-size:16px;font-weight:600;color:var(--md-h);margin:22px 0 8px}
+.md-view p{margin:0 0 14px}
+.md-view strong{color:var(--md-bold)}
+.md-view ul{margin:0 0 14px 24px}
+.md-view li{margin:5px 0}
+.md-view code{font-family:var(--font-code);font-size:.88em;background:var(--bg-input);padding:2px 6px;border-radius:4px;color:var(--tok-s)}
+.md-view blockquote{border-left:3px solid var(--accent);padding:4px 16px;margin:16px 0;color:var(--fg-dim);background:var(--bg-hover);border-radius:0 6px 6px 0}
+.md-view .badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.md-view .badge{font-family:var(--font-code);font-size:11.5px;padding:3px 10px;border-radius:20px;border:1px solid var(--border);background:var(--bg-input);color:var(--fg)}
+.md-view .badge b{color:var(--accent);font-weight:600}
+.md-view table{border-collapse:collapse;margin:14px 0;width:100%}
+.md-view th,.md-view td{border:1px solid var(--border);padding:7px 12px;text-align:left;font-size:13.5px}
+.md-view th{background:var(--bg-input);color:var(--fg-bright)}
+.hero-hello{font-family:var(--font-code);color:var(--tok-c);font-style:italic;margin-bottom:4px}
+.hero-name{font-size:42px;font-weight:800;color:var(--fg-bright);line-height:1.15;letter-spacing:-.5px}
+.hero-name .semi{color:var(--accent)}
+.hero-role{font-family:var(--font-code);font-size:17px;color:var(--accent);margin:8px 0 18px;min-height:24px}
+.hero-role .caret{display:inline-block;width:9px;background:var(--accent);animation:blink 1s steps(1) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--bg-input);color:var(--fg-bright);text-decoration:none!important}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.kbd{font-family:var(--font-code);font-size:11px;background:var(--bg-input);border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:1px 6px}
+
+/* terminal */
+.terminal{height:0;border-top:1px solid var(--border);background:var(--bg-panel);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden;transition:height .15s ease}
+.terminal.open{height:240px}
+.term-head{display:flex;align-items:center;gap:16px;padding:5px 14px;font-size:11px;letter-spacing:.05em;color:var(--fg-dim);border-bottom:1px solid var(--border);flex-shrink:0}
+.term-head .tt{color:var(--fg-bright);border-bottom:1px solid var(--accent);padding-bottom:3px;text-transform:uppercase}
+.term-head .tx{margin-left:auto;cursor:pointer;padding:2px 6px;border-radius:4px}
+.term-head .tx:hover{background:var(--bg-hover)}
+.term-body{flex:1;overflow-y:auto;padding:8px 14px;font-family:var(--font-code);font-size:12.5px;line-height:1.6}
+.term-body .tg{color:var(--term-green)}.term-body .ty{color:var(--term-yellow)}
+.term-body .tc{color:var(--term-cyan)}.term-body .td{color:var(--fg-dim)}
+.term-line{display:flex}
+.term-line input{flex:1;background:transparent;border:none;outline:none;color:var(--fg);font:inherit;padding-left:8px}
+
+/* status bar */
+.statusbar{height:22px;background:var(--bg-statusbar);color:var(--fg-statusbar);display:flex;align-items:center;padding:0 10px;font-size:11.5px;gap:2px;flex-shrink:0;user-select:none;border-top:1px solid var(--border)}
+.sb-item{display:flex;align-items:center;gap:5px;padding:0 7px;height:100%;cursor:pointer;white-space:nowrap}
+.sb-item:hover{background:rgba(255,255,255,.12)}
+.sb-right{margin-left:auto;display:flex}
+
+/* command palette */
+.palette-wrap{position:fixed;inset:0;display:none;justify-content:center;z-index:100;background:transparent}
+.palette-wrap.open{display:flex}
+.palette{margin-top:40px;width:min(560px,92vw);height:fit-content;background:var(--bg-sidebar);border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 30px var(--shadow);overflow:hidden}
+.palette input{width:100%;background:var(--bg-input);border:1px solid var(--accent);color:var(--fg-bright);padding:8px 12px;font-size:13px;outline:none;border-radius:4px;margin:8px;width:calc(100% - 16px)}
+.palette-list{max-height:320px;overflow-y:auto;padding-bottom:6px}
+.pal-item{display:flex;align-items:center;gap:10px;padding:6px 14px;cursor:pointer;font-size:13px}
+.pal-item:hover,.pal-item.sel{background:var(--bg-selected);color:var(--fg-bright)}
+.pal-item .hint{margin-left:auto;color:var(--fg-dim);font-size:11px}
+
+/* welcome shortcut hints */
+.shortcuts{margin-top:34px;color:var(--fg-dim);font-size:13px}
+.shortcuts div{margin:6px 0}
+
+/* toast */
+.toast{position:fixed;bottom:34px;right:16px;background:var(--bg-sidebar);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;padding:10px 16px;font-size:12.5px;box-shadow:0 4px 16px var(--shadow);opacity:0;transform:translateY(8px);transition:all .25s;z-index:90;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+
+/* responsive */
+.mob-hint{display:none}
+@media (max-width:760px){
+  .menu{display:none}
+  .win-title{font-size:11px}
+  .sidebar{position:absolute;top:35px;bottom:22px;left:48px;z-index:25;box-shadow:4px 0 16px var(--shadow)}
+  .sidebar.hidden{margin-left:0;transform:translateX(calc(-100% - 50px))}
+  .md-view{padding:26px 20px 80px}
+  .hero-name{font-size:31px}
+  .code-view{font-size:12px}
+  .gutter{padding:0 10px}
+  .theme-btn span.lbl{display:none}
+}
+</style>
+</head>
+<body data-theme="vs-dark">
+
+<div class="titlebar">
+  <div class="traffic"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span></div>
+  <div class="menu"><span>File</span><span>Edit</span><span>Selection</span><span>View</span><span>Go</span><span>Run</span><span>Terminal</span><span>Help</span></div>
+  <div class="win-title" id="winTitle">README.md — yash-dhingra — Visual Studio Code</div>
+  <div class="tb-right">
+    <button class="theme-btn" id="themeBtn" title="Switch color theme">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14c.6 0 1-.5.8-1-.1-.4-.4-.7-.4-1.2 0-.9.7-1.6 1.6-1.6h1.5A3.5 3.5 0 0 0 15 7.7C14.8 3.9 11.7 1 8 1zM4.5 9a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm1-3.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm4 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm2.5 2a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+      <span class="lbl" id="themeLbl">Dark (VS Code)</span>
+    </button>
+  </div>
+</div>
+
+<div class="workbench">
+  <div class="activitybar">
+    <div class="ab-icon active" id="abFiles" title="Explorer (toggle sidebar)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9l-6-6z"/><path d="M13 3v6h6"/></svg>
+    </div>
+    <div class="ab-icon" title="Search" data-cmd="palette">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    </div>
+    <div class="ab-icon" title="Source Control — git" data-cmd="git">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="9" r="2.4"/><path d="M6 8.5v7M15.7 9.8C13 10.5 8.5 12 6 15.5"/></svg>
+      <span class="ab-badge">3</span>
+    </div>
+    <div class="ab-icon" title="Run &amp; Debug — open terminal" data-cmd="terminal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 5l11 7-11 7V5z"/></svg>
+    </div>
+    <div class="ab-icon" title="Extensions" data-cmd="ext">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>
+    </div>
+    <div class="ab-spacer"></div>
+    <div class="ab-icon" title="Contact" data-cmd="contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.3-3.5 4-5 7.5-5s6.2 1.5 7.5 5"/></svg>
+    </div>
+    <div class="ab-icon" title="Settings — cycle theme" data-cmd="theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h0a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h0a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v0a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+    </div>
+  </div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-title">Explorer</div>
+    <div class="sb-section" id="treeToggle"><span class="chev">▾</span> YASH-DHINGRA — PORTFOLIO</div>
+    <ul class="filetree" id="filetree"></ul>
+    <div class="sb-footer">
+      <div>⎇ main · yashdhingra0</div>
+      <div>Noida, India · IST</div>
+    </div>
+  </aside>
+
+  <div class="editor-col">
+    <div class="tabsbar" id="tabsbar"></div>
+    <div class="breadcrumbs" id="breadcrumbs"></div>
+    <div class="editor" id="editor"></div>
+    <div class="terminal" id="terminal">
+      <div class="term-head"><span class="tt">Terminal</span><span>Problems <span style="opacity:.6">0</span></span><span>Output</span><span class="tx" id="termClose">✕</span></div>
+      <div class="term-body" id="termBody"></div>
+    </div>
+  </div>
+</div>
+
+<div class="statusbar">
+  <div class="sb-item" data-cmd="git"><span>⎇</span> main</div>
+  <div class="sb-item"><span>⭯</span> 0↓ 0↑</div>
+  <div class="sb-item"><span>⊘</span> 0 <span>⚠</span> 0</div>
+  <div class="sb-right">
+    <div class="sb-item" id="sbPos">Ln 1, Col 1</div>
+    <div class="sb-item">Spaces: 4</div>
+    <div class="sb-item">UTF-8</div>
+    <div class="sb-item" id="sbLang">Markdown</div>
+    <div class="sb-item" data-cmd="theme" id="sbTheme" title="Click to cycle theme">🎨 Dark (VS Code)</div>
+  </div>
+</div>
+
+<div class="palette-wrap" id="paletteWrap">
+  <div class="palette">
+    <input id="palInput" placeholder="Type a file name, or '>' for commands…" autocomplete="off">
+    <div class="palette-list" id="palList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script id="app">
+"use strict";
+/* ================= DATA ================= */
+const LINKS = {
+  github: "https://github.com/yashdhingra0",
+  linkedin: "https://www.linkedin.com/in/dhingrayash001/",
+  email: "mailto:dhingrayash001@gmail.com",
+  systemic: "https://system-design-sepia-six.vercel.app",
+  expense: "https://expense-tracker-saas-ten.vercel.app/",
+  sahyog: "https://github.com/yashdhingra0/sahyog"
+};
+
+const README_HTML = `
+<div class="hero-hello">// Hi there, thanks for opening my editor 👋</div>
+<div class="hero-name">Yash Dhingra<span class="semi">;</span></div>
+<div class="hero-role"><span id="typedRole"></span><span class="caret">&nbsp;</span></div>
+<p><strong>Lead Software Engineer</strong> with <strong>5+ years at Samsung</strong> building high-performance
+<strong>C++ &amp; Python</strong> media backends and <strong>multi-agent AI systems</strong>. I automated HLS stream
+monitoring across Samsung TV Plus' <strong>4,000+ live channels</strong> and took the media-QC automation
+platform from proof-of-concept to production.</p>
+<p>Today I lead an <strong>8-engineer team</strong> running 24/7 stream monitoring while driving
+multi-agent AI orchestration for automated content analysis.</p>
+<div class="badges">
+  <span class="badge"><b>5+</b> yrs @ Samsung</span>
+  <span class="badge"><b>4,000+</b> live channels</span>
+  <span class="badge"><b>~80%</b> manual effort cut</span>
+  <span class="badge"><b>8</b>-engineer team</span>
+  <span class="badge"><b>2×</b> Best Growth Project</span>
+</div>
+<div class="btnrow">
+  <a class="btn primary" href="#" data-open="projects.py">▸ View my work</a>
+  <a class="btn" href="#" data-open="contact.sh">$ ./contact.sh</a>
+  <a class="btn" href="${LINKS.github}" target="_blank" rel="noopener">GitHub ↗</a>
+  <a class="btn" href="${LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>
+</div>
+<div class="shortcuts">
+  <div><span class="kbd">Ctrl</span>+<span class="kbd">P</span> &nbsp;quick-open any file</div>
+  <div><span class="kbd">Ctrl</span>+<span class="kbd">\`</span> &nbsp;open the terminal (try <code>help</code>)</div>
+  <div><span class="kbd">Ctrl</span>+<span class="kbd">K</span> &nbsp;switch theme — VS Code · Cursor · Claude Code · Light</div>
+</div>`;
+
+const ABOUT_HTML = `
+<h1>About Me</h1>
+<p>Hi! I'm <strong>Yash Dhingra</strong>, a Lead Software Engineer based in <strong>Noida, India</strong>,
+with 5+ years at <strong>Samsung</strong> building high-performance media backends and multi-agent AI systems.</p>
+<p>I specialize in <strong>C++ (11/14/17/20) and Python</strong>, low-latency distributed systems, and the
+media stack — <code>HLS</code>, <code>DASH</code>, <code>FFmpeg</code>, <code>GStreamer</code>. I design
+multi-agent AI orchestration with <strong>CrewAI, LangGraph and LangChain</strong>, integrating LLMs and
+generative models into production QC workflows.</p>
+<blockquote>I took Samsung's media-QC automation platform from proof-of-concept to production —
+cutting manual effort by <strong>~80%</strong> — and lead an 8-engineer team running 24/7 monitoring
+across 4,000+ live channels for overseas operations.</blockquote>
+<h2>What I'm good at</h2>
+<ul>
+<li><strong>Systems architecture</strong> &amp; low-latency engineering — C++ tuned with Valgrind/GDB/perf for ~20% lower latency at 1,000+ RPS</li>
+<li><strong>Media pipeline QC</strong> — stream analysis, real-time fault alarms, DRM &amp; secure pipelines</li>
+<li><strong>AI agents &amp; orchestration</strong> — LLM tool-use, stateful multi-agent workflows</li>
+<li><strong>Technical leadership</strong> — releases, QA, mentoring an 8-engineer team</li>
+</ul>
+<h2>Education &amp; Credentials</h2>
+<table>
+<tr><th>What</th><th>Where</th><th>When</th></tr>
+<tr><td>B.Tech, Information Technology</td><td>YMCA Univ. of Science &amp; Technology, Faridabad</td><td>2017 – 2021</td></tr>
+<tr><td>SWC Professional (top-tier software competency)</td><td>Samsung</td><td>—</td></tr>
+</table>
+<h2>Languages</h2>
+<p>English (professional) · Hindi (native)</p>
+<blockquote>"Learning, Living, and Leveling Up."</blockquote>`;
+
+const EXPERIENCE_CPP = `// ============================================================
+//  experience.cpp — 5+ years of building things that scale
+//  compiled with: dedication -O3 -Wall -Wextra
+// ============================================================
+#include <career>
+#include <leadership>
+
+namespace samsung {   // May 2022 – Present · Noida, India
+
+class LeadSoftwareEngineer {
+public:
+    // ------ Content Engineering — Media QC & Monitoring ------
+    // Jul 2023 – Present
+
+    void qc_automation() {
+        // Took the QC framework from proof-of-concept to a
+        // production platform (Python + Flask + C++),
+        // cutting manual operational effort by ~80%.
+    }
+
+    void hls_monitoring_pipeline() {
+        // Built & fully automated HLS stream monitoring for
+        // Samsung TV Plus — 4000+ live channels, analyzing
+        // streams & raising real-time alarms on faults.
+        // Stack: MQTT (Mosquitto), Flask/FastAPI, AWS.
+    }
+
+    void reliability_engineering() {
+        // 24/7 live-stream monitoring for overseas operations,
+        // incl. physical servers in a remote lab / server farm.
+        // C++ stack tuned (Valgrind, GDB, perf):
+        // ~20% lower latency under 1000+ RPS.
+    }
+
+    void team_leadership() {
+        // Lead an 8-engineer team across periodic releases,
+        // QA fixes, on-time delivery & new test cases.
+    }
+
+    void multi_agent_ai() {
+        // Multi-agent system for automated content analysis —
+        // LLM + generative components in the media-QC workflow.
+    }
+
+    // ------ Application Software Team — SES Cloud ------
+    // May 2022 – Jun 2023
+    void ses_cloud_backend() {
+        // Core backend developer on Samsung SES cloud: new
+        // features end-to-end, unit testing, defect fixing,
+        // on-time release delivery.
+    }
+};
+
+} // namespace samsung
+
+namespace tcs {       // Jul 2021 – Apr 2022 · India
+
+class SoftwareEngineer {
+    // Backend service modules & REST APIs in an Agile team;
+    // unit/integration tests + structured debugging — the
+    // systems-engineering foundation carried into
+    // media-backend work.
+};
+
+} // namespace tcs
+
+int main() {
+    return build_great_software();   // exit code: never 0 problems
+}`;
+
+const SKILLS_JSON = `{
+  "name": "Yash Dhingra",
+  "role": "Lead Software Engineer",
+  "languages_core": ["C++ (11/14/17/20)", "Python", "C", "Go", "Java", "Bash", "SQL"],
+  "systems_engineering": ["Linux internals", "pthreads", "IPC", "sockets", "lock-free structures"],
+  "video_media_stack": ["HLS", "DASH", "FFmpeg", "GStreamer", "DRM", "secure pipelines"],
+  "backend_messaging": ["Flask", "FastAPI", "MQTT (Mosquitto)", "REST"],
+  "ai_workflows": ["CrewAI", "LangGraph", "LangChain", "multi-agent orchestration", "generative and diffusion models"],
+  "cloud_devops": ["AWS (EC2, Lambda, S3, ECR)", "Docker", "CI/CD"],
+  "profiling_debug": ["GDB", "Valgrind", "perf", "AddressSanitizer", "strace"],
+  "architecture_build": ["CMake", "Make", "STL", "Boost", "distributed systems"],
+  "currently_exploring": ["agentic AI at scale", "generative media pipelines"],
+  "superpower": "taking systems from proof-of-concept to 24/7 production"
+}`;
+
+const PROJECTS_PY = `# ============================================================
+#  projects.py — selected work
+#  usage: python3 projects.py --inspire
+# ============================================================
+
+class Project:
+    def __init__(self, name, stack, impact, link=None):
+        self.name, self.stack = name, stack
+        self.impact, self.link = impact, link
+
+
+AT_SAMSUNG = [
+    Project(
+        name="AI Multi-Agent Orchestration System",
+        stack=["CrewAI", "LangGraph", "LangChain"],
+        impact="LLM-driven agents with tool-use and stateful "
+               "workflows for automated content-analysis and QC",
+    ),
+    Project(
+        name="HLS Stream Monitoring Platform",
+        stack=["C++", "Python", "MQTT", "FastAPI", "AWS"],
+        impact="fully automated monitoring of 4000+ live "
+               "channels with real-time fault alarms",
+    ),
+    Project(
+        name="Generative Media Automation Pipeline",
+        stack=["diffusion models", "Python"],
+        impact="next-gen automated-testing layers for "
+               "smart-ecosystem infrastructure",
+    ),
+]
+
+PERSONAL = [
+    Project(
+        name="Systemic — System Design Prep Platform",
+        stack=["React 18", "TypeScript", "Vite"],
+        impact="50+ problems, SOLID and design-pattern "
+               "walkthroughs, interactive architecture diagrams",
+        link="https://system-design-sepia-six.vercel.app",
+    ),
+    Project(
+        name="Expense Tracker SaaS",
+        stack=["React", "Charts"],
+        impact="log transactions and surface spending insights "
+               "for personal and business budgets",
+        link="https://expense-tracker-saas-ten.vercel.app",
+    ),
+    Project(
+        name="Sahyog App",
+        stack=["Android"],
+        impact="connects volunteers and philanthropists with "
+               "people who need help",
+        link="https://github.com/yashdhingra0/sahyog",
+    ),
+]
+
+if __name__ == "__main__":
+    for p in AT_SAMSUNG + PERSONAL:
+        print(p.name)   # click the links above to visit ↗`;
+
+const AWARDS_YML = `# awards.yml — trophies on the shelf 🏆
+
+best_growth_project:
+  issuer: Samsung
+  years: [2024, 2025]
+  for: "architecting Samsung's high-concurrency media-automation pipeline"
+
+npci_hackathon:
+  result: winner
+  for: "high-throughput, low-latency distributed algorithms"
+
+swc_professional:
+  issuer: Samsung
+  note: "top-tier Samsung Software Competency credential"`;
+
+const CONTACT_SH = `#!/usr/bin/env bash
+# contact.sh — let's talk!
+
+NAME="Yash Dhingra"
+ROLE="Lead Software Engineer"
+LOCATION="Noida, India"
+
+echo "Reach me directly:"
+echo "  email    -> dhingrayash001@gmail.com"
+echo "  phone    -> +91 8708154727"
+echo "  linkedin -> https://www.linkedin.com/in/dhingrayash001/"
+echo "  github   -> https://github.com/yashdhingra0"
+
+# Always open to interesting problems in:
+#   media backends · distributed systems · multi-agent AI
+
+exit 0   # ...but the conversation doesn't have to end here`;
+
+const FILES = {
+  "README.md":      { lang:"markdown", label:"Markdown", ico:["md","#"],  type:"md",   md:README_HTML },
+  "about.md":       { lang:"markdown", label:"Markdown", ico:["md","#"],  type:"md",   md:ABOUT_HTML },
+  "experience.cpp": { lang:"cpp",      label:"C++",      ico:["cpp","++"],type:"code", text:EXPERIENCE_CPP },
+  "skills.json":    { lang:"json",     label:"JSON",     ico:["json","{}"],type:"code",text:SKILLS_JSON },
+  "projects.py":    { lang:"py",       label:"Python",   ico:["py","py"], type:"code", text:PROJECTS_PY },
+  "awards.yml":     { lang:"yml",      label:"YAML",     ico:["yml","y"], type:"code", text:AWARDS_YML },
+  "contact.sh":     { lang:"sh",       label:"Shell",    ico:["sh","$"],  type:"code", text:CONTACT_SH }
+};
+const FILE_ORDER = Object.keys(FILES);
+
+const THEMES = [
+  { id:"vs-dark",  label:"Dark (VS Code)",  ide:"Visual Studio Code" },
+  { id:"vs-light", label:"Light (VS Code)", ide:"Visual Studio Code" },
+  { id:"cursor",   label:"Cursor Dark",     ide:"Cursor" },
+  { id:"claude",   label:"Claude Code",     ide:"Claude Code" }
+];
+
+/* ================= SYNTAX HIGHLIGHTING ================= */
+const KW = {
+  cpp: "class|public|private|void|namespace|include|return|const|auto|struct|using|int|new|this|true|false",
+  py:  "def|class|return|import|from|self|True|False|None|for|in|if|print|lambda",
+  sh:  "echo|exit|export|if|then|fi",
+  yml: ""
+};
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function hlLine(raw, lang){
+  let line = esc(raw), comment = "";
+  let ci = -1;
+  if (lang === "cpp") ci = line.indexOf("//");
+  else if (lang === "py" || lang === "sh" || lang === "yml") ci = line.indexOf("#");
+  if (ci > -1) { comment = line.slice(ci); line = line.slice(0, ci); }
+
+  if (lang === "json") {
+    line = line.replace(/("[^"]*")(\s*:)|("[^"]*")|(-?\d[\d./]*)|\b(true|false|null)\b/g,
+      (m,k,cl,sv,num,kw)=>{
+        if (k) return '<span class="tok-p">'+k+'</span>'+cl;
+        if (sv) return '<span class="tok-s">'+sv+'</span>';
+        if (num) return '<span class="tok-n">'+num+'</span>';
+        return '<span class="tok-k">'+kw+'</span>';
+      });
+  } else if (lang === "yml") {
+    let head = "", rest = line;
+    const km = line.match(/^(\s*-?\s*)([\w][\w .&-]*)(:)([\s\S]*)$/);
+    if (km){ head = km[1]+'<span class="tok-p">'+km[2]+'</span>'+km[3]; rest = km[4]; }
+    rest = rest.replace(/("[^"]*")|\b(\d[\d,]*)\b|\b(winner|Samsung)\b/g, (m,s,n,w)=>{
+      if (s) return '<span class="tok-s">'+s+'</span>';
+      if (n) return '<span class="tok-n">'+n+'</span>';
+      return '<span class="tok-t">'+w+'</span>';
+    });
+    line = head + rest;
+  } else {
+    const kw = KW[lang] || "";
+    const re = new RegExp('("[^"]*"|\\\'[^\\\']*\\\')' + (kw ? '|\\b('+kw+')\\b' : '|(\\b\\B)') +
+      '|\\b([A-Z][A-Za-z_]{2,})\\b|\\b([a-z_][\\w]+)(?=\\s*\\()|\\b(\\d[\\d.%~+]*)', "g");
+    line = line.replace(re, (m,s,k,t,f,n)=>{
+      if (s) return '<span class="tok-s">'+s+'</span>';
+      if (k) return '<span class="tok-k">'+k+'</span>';
+      if (t) return '<span class="tok-t">'+t+'</span>';
+      if (f) return '<span class="tok-f">'+f+'</span>';
+      if (n) return '<span class="tok-n">'+n+'</span>';
+      return m;
+    });
+  }
+  if (comment) line += '<span class="tok-c">'+comment+'</span>';
+  return line.replace(/(https?:\/\/[^\s&<"')]+)/g,
+    '<a href="$1" target="_blank" rel="noopener">$1</a>');
+}
+function renderCode(text, lang){
+  const lines = text.split("\n");
+  const nums = lines.map((_,i)=>i+1).join("\n");
+  const html = lines.map(l=>hlLine(l, lang) || "&nbsp;").join("\n");
+  return '<div class="code-view"><div class="gutter">'+nums+'</div><div class="code">'+html+'</div></div>';
+}
+
+/* ================= WORKBENCH STATE ================= */
+const $ = id => document.getElementById(id);
+let openTabs = [], activeFile = null, themeIdx = 0;
+
+function buildTree(){
+  $("filetree").innerHTML = FILE_ORDER.map(f=>{
+    const [cls, glyph] = FILES[f].ico;
+    return '<li data-file="'+f+'"><span class="fico '+cls+'">'+glyph+'</span>'+f+'</li>';
+  }).join("");
+}
+function renderTabs(){
+  $("tabsbar").innerHTML = openTabs.map(f=>{
+    const [cls, glyph] = FILES[f].ico;
+    return '<div class="tab'+(f===activeFile?" active":"")+'" data-tab="'+f+'">'+
+      '<span class="fico '+cls+'">'+glyph+'</span>'+f+'<span class="close" data-close="'+f+'">×</span></div>';
+  }).join("");
+  document.querySelectorAll("#filetree li").forEach(li=>
+    li.classList.toggle("active", li.dataset.file === activeFile));
+}
+function openFile(name){
+  if (!FILES[name]) return;
+  if (!openTabs.includes(name)) openTabs.push(name);
+  activeFile = name;
+  renderTabs();
+  const f = FILES[name];
+  $("editor").innerHTML = f.type === "md"
+    ? '<div class="md-view">'+f.md+'</div>'
+    : renderCode(f.text, f.lang);
+  $("editor").scrollTop = 0;
+  $("breadcrumbs").innerHTML =
+    'yash-dhingra <span class="sep">›</span> portfolio <span class="sep">›</span> <span style="color:var(--fg)">'+name+'</span>';
+  $("sbLang").textContent = f.label;
+  const ln = f.type === "md" ? 1 : f.text.split("\n").length;
+  $("sbPos").textContent = "Ln "+ln+", Col 1";
+  updateTitle();
+  if (name === "README.md") startTyper();
+}
+function closeTab(name){
+  const i = openTabs.indexOf(name);
+  if (i < 0) return;
+  openTabs.splice(i,1);
+  if (activeFile === name){
+    activeFile = openTabs[Math.max(0,i-1)] || null;
+    if (activeFile) openFile(activeFile);
+    else { $("editor").innerHTML = ""; $("breadcrumbs").innerHTML = ""; renderTabs(); }
+  } else renderTabs();
+}
+function updateTitle(){
+  const t = THEMES[themeIdx];
+  $("winTitle").textContent = (activeFile ? activeFile+" — " : "")+"yash-dhingra — "+t.ide;
+}
+
+/* ================= THEME ================= */
+function setTheme(i, silent){
+  themeIdx = ((i % THEMES.length) + THEMES.length) % THEMES.length;
+  const t = THEMES[themeIdx];
+  document.body.dataset.theme = t.id;
+  $("themeLbl").textContent = t.label;
+  $("sbTheme").textContent = "🎨 " + t.label;
+  updateTitle();
+  try { localStorage.setItem("yd-theme", String(themeIdx)); } catch(e){}
+  if (!silent) toast("Color theme: " + t.label);
+}
+function cycleTheme(){ setTheme(themeIdx + 1); }
+
+/* ================= TOAST ================= */
+let toastTimer;
+function toast(msg){
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove("show"), 2200);
+}
+
+/* ================= TYPED ROLE ================= */
+const ROLES = ["Lead Software Engineer","C++ / Python Systems Engineer","Multi-Agent AI Builder","Media Backend Specialist"];
+let typerTimer;
+function startTyper(){
+  clearTimeout(typerTimer);
+  let ri = 0, ci = 0, del = false;
+  (function tick(){
+    const el = $("typedRole");
+    if (!el) return;
+    const word = ROLES[ri];
+    el.textContent = word.slice(0, ci);
+    let wait = del ? 35 : 75;
+    if (!del && ci === word.length){ del = true; wait = 1800; }
+    else if (del && ci === 0){ del = false; ri = (ri+1) % ROLES.length; wait = 350; }
+    else ci += del ? -1 : 1;
+    typerTimer = setTimeout(tick, wait);
+  })();
+}
+
+/* ================= TERMINAL ================= */
+const T_FILES = { about:"about.md", skills:"skills.json", projects:"projects.py",
+  experience:"experience.cpp", contact:"contact.sh", awards:"awards.yml", readme:"README.md" };
+function termToggle(force){
+  const t = $("terminal");
+  const open = force !== undefined ? force : !t.classList.contains("open");
+  t.classList.toggle("open", open);
+  if (open){
+    if (!$("termBody").hasChildNodes()) termPrint(
+      '<span class="tg">yash@portfolio</span>:<span class="tc">~/portfolio</span>$ welcome\n'+
+      'Type <span class="ty">help</span> to see available commands.\n');
+    termPrompt();
+  }
+}
+function termPrint(html){
+  const d = document.createElement("div");
+  d.innerHTML = html.replace(/\n/g,"<br>");
+  $("termBody").appendChild(d);
+  $("termBody").scrollTop = 1e9;
+}
+function termPrompt(){
+  const old = $("termBody").querySelector(".term-line");
+  if (old) old.remove();
+  const row = document.createElement("div");
+  row.className = "term-line";
+  row.innerHTML = '<span><span class="tg">yash@portfolio</span>:<span class="tc">~/portfolio</span>$</span><input autocomplete="off" spellcheck="false">';
+  $("termBody").appendChild(row);
+  const inp = row.querySelector("input");
+  inp.focus();
+  inp.addEventListener("keydown", e=>{
+    if (e.key !== "Enter") return;
+    const cmd = inp.value.trim();
+    row.innerHTML = '<span><span class="tg">yash@portfolio</span>:<span class="tc">~/portfolio</span>$ </span><span>'+esc(cmd)+'</span>';
+    runCmd(cmd);
+  });
+  $("termBody").scrollTop = 1e9;
+}
+function runCmd(raw){
+  const [cmd, ...args] = raw.split(/\s+/);
+  const arg = args.join(" ");
+  switch ((cmd||"").toLowerCase()){
+    case "": break;
+    case "help":
+      termPrint('Commands:\n'+
+        '  <span class="ty">about · skills · projects · experience · awards · contact</span>  open a file\n'+
+        '  <span class="ty">open</span> &lt;file&gt;      open any file      <span class="ty">ls</span>            list files\n'+
+        '  <span class="ty">theme</span> &lt;name&gt;     vs-dark | vs-light | cursor | claude\n'+
+        '  <span class="ty">whoami</span> · <span class="ty">clear</span> · <span class="ty">exit</span> · <span class="ty">sudo hire-yash</span>'); break;
+    case "ls":
+      termPrint('<span class="tc">'+FILE_ORDER.join("&nbsp;&nbsp;")+'</span>'); break;
+    case "whoami":
+      termPrint('Yash Dhingra — Lead Software Engineer · C++/Python · Systems & Media Backend · Noida, India'); break;
+    case "clear": $("termBody").innerHTML = ""; break;
+    case "exit": termToggle(false); return;
+    case "open": case "cat":
+      if (FILES[arg]) { openFile(arg); termPrint('<span class="td">opened '+arg+'</span>'); }
+      else termPrint('<span class="ty">'+(cmd)+": "+esc(arg||"?")+": no such file</span>"); break;
+    case "theme": {
+      const i = THEMES.findIndex(t=>t.id===arg || t.label.toLowerCase().includes(arg.toLowerCase()));
+      if (arg && i>-1){ setTheme(i); termPrint('<span class="td">theme → '+THEMES[i].label+'</span>'); }
+      else termPrint('themes: <span class="ty">'+THEMES.map(t=>t.id).join(" · ")+'</span>'); break; }
+    case "sudo":
+      if (arg.includes("hire")) termPrint('<span class="tg">✔ Permission granted.</span> Opening contact.sh…'),
+        setTimeout(()=>openFile("contact.sh"), 400);
+      else termPrint('<span class="ty">sudo: a password is required (hint: try "sudo hire-yash")</span>'); break;
+    default:
+      if (T_FILES[cmd.toLowerCase()]) { openFile(T_FILES[cmd.toLowerCase()]); termPrint('<span class="td">opened '+T_FILES[cmd.toLowerCase()]+'</span>'); }
+      else termPrint('<span class="ty">'+esc(cmd)+': command not found</span> — try <span class="tg">help</span>');
+  }
+  termPrompt();
+}
+
+/* ================= COMMAND PALETTE ================= */
+let palSel = 0;
+function palItems(q){
+  q = (q||"").toLowerCase();
+  if (q.startsWith(">")){
+    const qq = q.slice(1).trim();
+    const cmds = THEMES.map((t,i)=>({label:"Preferences: Color Theme → "+t.label, hint:"theme", act:()=>setTheme(i)}))
+      .concat([{label:"View: Toggle Terminal", hint:"Ctrl+`", act:()=>termToggle()},
+               {label:"Go: Open GitHub Profile", hint:"↗", act:()=>window.open(LINKS.github)},
+               {label:"Go: Open LinkedIn Profile", hint:"↗", act:()=>window.open(LINKS.linkedin)},
+               {label:"Mail: Say Hello", hint:"✉", act:()=>window.open(LINKS.email)}]);
+    return cmds.filter(c=>c.label.toLowerCase().includes(qq));
+  }
+  return FILE_ORDER.filter(f=>f.toLowerCase().includes(q))
+    .map(f=>({label:f, hint:FILES[f].label, act:()=>openFile(f)}));
+}
+function palRender(){
+  const items = palItems($("palInput").value);
+  palSel = Math.min(palSel, Math.max(0, items.length-1));
+  $("palList").innerHTML = items.map((it,i)=>
+    '<div class="pal-item'+(i===palSel?" sel":"")+'" data-i="'+i+'">'+esc(it.label)+'<span class="hint">'+it.hint+'</span></div>').join("")
+    || '<div class="pal-item">no matching results</div>';
+  $("palList").querySelectorAll(".pal-item[data-i]").forEach(el=>{
+    el.onclick = ()=>{ items[+el.dataset.i].act(); palClose(); };
+  });
+  return items;
+}
+function palOpen(prefill){
+  $("paletteWrap").classList.add("open");
+  const inp = $("palInput");
+  inp.value = prefill || "";
+  palSel = 0; palRender(); inp.focus();
+}
+function palClose(){ $("paletteWrap").classList.remove("open"); }
+
+/* ================= EVENTS ================= */
+document.addEventListener("click", e=>{
+  const li = e.target.closest("#filetree li");
+  if (li){ openFile(li.dataset.file); if (innerWidth<760) $("sidebar").classList.add("hidden"); return; }
+  const cl = e.target.closest("[data-close]");
+  if (cl){ e.stopPropagation(); closeTab(cl.dataset.close); return; }
+  const tab = e.target.closest("[data-tab]");
+  if (tab){ openFile(tab.dataset.tab); return; }
+  const op = e.target.closest("[data-open]");
+  if (op){ e.preventDefault(); openFile(op.dataset.open); return; }
+  const cmd = e.target.closest("[data-cmd]");
+  if (cmd){
+    const c = cmd.dataset.cmd;
+    if (c==="palette") palOpen();
+    else if (c==="terminal") termToggle();
+    else if (c==="theme") cycleTheme();
+    else if (c==="contact") openFile("contact.sh");
+    else if (c==="git") toast("⎇ main · 3 changes staged: always shipping 🚀");
+    else if (c==="ext") toast("Extensions: C++ · Python · Multi-Agent AI — all built in 😉");
+    return;
+  }
+  if (e.target.id === "paletteWrap") palClose();
+});
+$("abFiles").onclick = ()=> $("sidebar").classList.toggle("hidden");
+$("themeBtn").onclick = ()=> palOpen(">color theme");
+$("termClose").onclick = ()=> termToggle(false);
+$("treeToggle").onclick = function(){
+  this.classList.toggle("collapsed");
+  $("filetree").style.display = this.classList.contains("collapsed") ? "none" : "";
+};
+$("palInput").addEventListener("input", ()=>{ palSel=0; palRender(); });
+$("palInput").addEventListener("keydown", e=>{
+  const items = palItems($("palInput").value);
+  if (e.key==="ArrowDown"){ palSel=Math.min(palSel+1, items.length-1); palRender(); e.preventDefault(); }
+  else if (e.key==="ArrowUp"){ palSel=Math.max(palSel-1,0); palRender(); e.preventDefault(); }
+  else if (e.key==="Enter"){ if(items[palSel]){ items[palSel].act(); palClose(); } }
+  else if (e.key==="Escape") palClose();
+});
+document.addEventListener("keydown", e=>{
+  const mod = e.ctrlKey || e.metaKey;
+  if (mod && e.key.toLowerCase()==="p" && !e.shiftKey){ e.preventDefault(); palOpen(); }
+  else if (mod && e.shiftKey && e.key.toLowerCase()==="p"){ e.preventDefault(); palOpen(">"); }
+  else if (mod && e.key==="`"){ e.preventDefault(); termToggle(); }
+  else if (mod && e.key.toLowerCase()==="k"){ e.preventDefault(); cycleTheme(); }
+  else if (e.key==="Escape") palClose();
+});
+
+/* ================= BOOT ================= */
+(function init(){
+  let saved = 0;
+  try { saved = parseInt(localStorage.getItem("yd-theme")) || 0; } catch(e){}
+  setTheme(saved, true);
+  buildTree();
+  openFile("README.md");
+  if (innerWidth < 760) $("sidebar").classList.add("hidden");
+})();
+</script>
+</body>
+</html>
